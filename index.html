@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profilo - Giacomo Raina</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== CSS (TUTTO INTEGRATO) ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f8f9fc, #e8ecf1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    transition: 0.4s;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.profile-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.glow-ring {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(52,152,219,0.2), transparent);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+    0%,100% { transform: translate(-50%,-50%) scale(1);}
+    50% { transform: translate(-50%,-50%) scale(1.1);}
+}
+
+.profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+    position: relative;
+}
+
+h1 {
+    margin-top: 15px;
+    color: #2c3e50;
+}
+
+.subtitle {
+    color: #7f8c8d;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+}
+
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 16px;
+    margin: 10px 0;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #2c3e50;
+    color: white;
+    transform: translateY(-3px);
+}
+
+footer {
+    margin-top: 30px;
+    color: gray;
+}
+
+/* DARK MODE */
+body.dark-mode {
+    background: #1a1a2e;
+    color: white;
+}
+
+body.dark-mode .btn {
+    background: #2c3e50;
+    color: white;
+}
+
+body.dark-mode .btn:hover {
+    background: #3498db;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="theme-switch">
+    <button id="theme-toggle">🌙 Modalità Notte</button>
+</div>
+
+<header>
+    <div class="profile-container">
+        <div class="glow-ring"></div>
+        <img src="https://i.imgur.com/lNdwrJY.jpeg" alt="Foto profilo di Giacomo Raina" class="profile-img">
+    </div>
+    <h1>Giacomo Raina</h1>
+    <p class="subtitle">Studente Liceo Scientifico</p>
+</header>
+
+<main class="container">
+
+<a href="https://torricellimi.edu.it/" target="_blank" rel="noopener noreferrer" class="btn">
+<i class="fas fa-school"></i> Il mio Istituto
+</a>
+
+<a href="https://www.unimib.it/" target="_blank" rel="noopener noreferrer" class="btn">
+<i class="fas fa-graduation-cap"></i> Università
+</a>
+
+<a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn">
+<i class="fab fa-linkedin"></i> LinkedIn
+</a>
+
+<a href="https://www.instagram.com/jackraina_/" target="_blank" rel="noopener noreferrer" class="btn">
+<i class="fab fa-instagram"></i> Instagram
+</a>
+
+<a href="mailto:giacomoraina@teamdigitale.torricellimi.edu.it" class="btn">
+<i class="fas fa-envelope"></i> Email
+</a>
+
+</main>
+
+<footer>
+<p>Realizzato con ❤️ per il corso di Informatica</p>
+</footer>
+
+<script>
+// ===== JAVASCRIPT =====
+
+const pulsante = document.getElementById('theme-toggle');
+const corpo = document.body;
+
+// Carica tema salvato
+if (localStorage.getItem('theme') === 'dark') {
+    corpo.classList.add('dark-mode');
+    pulsante.innerText = "☀️ Modalità Luce";
+}
+
+// Click tema
+pulsante.addEventListener('click', () => {
+    corpo.classList.toggle('dark-mode');
+
+    if (corpo.classList.contains('dark-mode')) {
+        pulsante.innerText = "☀️ Modalità Luce";
+        localStorage.setItem('theme', 'dark');
+    } else {
+        pulsante.innerText = "🌙 Modalità Notte";
+        localStorage.setItem('theme', 'light');
+    }
+});
+</script>
+
+</body>
+</html>
